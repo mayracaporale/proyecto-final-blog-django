@@ -1,8 +1,8 @@
 # Proyecto Final - Blog Web con Django
 
-Proyecto web de un blog desarrollado con Python y Django. Permite crear y administrar publicaciones, gestionar usuarios y perfiles, subir imágenes, realizar búsquedas, recibir notificaciones y enviar mensajes privados.
+Proyecto web de un blog desarrollado con Python y Django. Permite crear y administrar publicaciones, gestionar usuarios y perfiles, subir imï¿½genes, realizar bï¿½squedas, recibir notificaciones y enviar mensajes privados.
 
-## Tecnologías utilizadas
+## Tecnologï¿½as utilizadas
 
 - Python
 - Django
@@ -17,47 +17,49 @@ Proyecto web de un blog desarrollado con Python y Django. Permite crear y admini
 ### Publicaciones
 
 - Listar publicaciones.
-- Consultar el detalle de cada publicación.
+- Consultar el detalle de cada publicaciï¿½n.
 - Crear, editar y eliminar publicaciones.
 - Gestionar estados: borrador, publicado y archivado.
-- Subir y visualizar imágenes.
-- Confirmación antes de eliminar publicaciones.
+- Subir y visualizar imï¿½genes.
+- Confirmaciï¿½n antes de eliminar publicaciones.
 
 ### Usuarios y perfiles
 
 - Registro de usuarios.
-- Inicio y cierre de sesión.
-- Visualización y edición del perfil.
-- Biografía y enlace web.
-- Subida y visualización de avatar.
-- Navegación según el estado de autenticación.
+- Inicio y cierre de sesiï¿½n.
+- Visualizaciï¿½n y ediciï¿½n del perfil.
+- Biografï¿½a y enlace web.
+- Subida y visualizaciï¿½n de avatar.
+- Navegaciï¿½n segï¿½n el estado de autenticaciï¿½n.
 
-### Búsqueda
+### Bï¿½squeda
 
-Permite buscar publicaciones por palabras clave en el título y el contenido.
+Permite buscar publicaciones por palabras clave en el tï¿½tulo y el contenido.
 
-### Notificaciones y mensajería
+### Notificaciones y mensajerï¿½a
 
 - Notificaciones dentro de la plataforma.
-- Envío y recepción de mensajes privados.
+- Envï¿½o y recepciï¿½n de mensajes privados.
 - Bandeja de entrada y mensajes enviados.
 
-### Administración
+### Administraciï¿½n
 
-El proyecto incluye integración con Django Admin para administrar publicaciones y perfiles.
+El proyecto incluye integraciï¿½n con Django Admin para administrar publicaciones y perfiles.
+
+
 
 ## Estructura del proyecto
 
-- `accounts/`: registro, autenticación, perfiles y mensajería.
-- `posts/`: publicaciones, formularios, vistas y modelos.
-- `posts/templates/`: plantillas HTML.
-- `posts/static/`: archivos CSS.
-- `blog_project/`: configuración general y rutas.
-- `manage.py`: herramienta de administración de Django.
+- `cuentas/`: registro, autenticaciÃ³n, perfiles y mensajerÃ­a.
+- `publicaciones/`: publicaciones, formularios, vistas, modelos y administraciÃ³n.
+- `publicaciones/plantillas/publicaciones/`: plantillas HTML de las publicaciones.
+- `publicaciones/estÃ¡tico/publicaciones/css/`: archivos de estilos CSS.
+- `cuentas/plantillas/cuentas/`: plantillas HTML de usuarios y perfiles.
+- `proyecto_blog/`: configuraciÃ³n general, rutas y archivos del proyecto Django.
+- `manage.py`: herramienta de administraciÃ³n de Django.
 - `requirements.txt`: dependencias del proyecto.
-- `.env.example`: ejemplo de configuración de variables de entorno.
-
-## Instalación y ejecución
+- `.env.example`: ejemplo de configuraciÃ³n de variables de entorno.
+## Instalaciï¿½n y ejecuciï¿½n
 
 ### Requisitos
 
@@ -96,7 +98,7 @@ python -m venv venv
 pip install -r requirements.txt
 ```
 
-**6. Crear el archivo de configuración privado**
+**6. Crear el archivo de configuraciï¿½n privado**
 
 Copiar el archivo de ejemplo:
 
@@ -136,7 +138,7 @@ python manage.py runserver
 
 http://127.0.0.1:8000/
 
-## Panel de administración
+## Panel de administraciï¿½n
 
 Para acceder al administrador de Django:
 
@@ -144,31 +146,31 @@ http://127.0.0.1:8000/admin/
 
 Ingresar con las credenciales del superusuario creado anteriormente.
 
-## Base de datos e imágenes
+## Base de datos e imï¿½genes
 
 La base de datos SQLite y los archivos multimedia locales no se incluyen en el repositorio.
 
 La base de datos se genera aplicando las migraciones con `python manage.py migrate`.
 
-Las imágenes y los archivos subidos por los usuarios se almacenan localmente en la carpeta `media/`. Cada instalación deberá cargar sus propios archivos.
+Las imï¿½genes y los archivos subidos por los usuarios se almacenan localmente en la carpeta `media/`. Cada instalaciï¿½n deberï¿½ cargar sus propios archivos.
 
 ## Seguridad
 
 La clave secreta de Django se administra mediante variables de entorno utilizando `python-decouple`.
 
-El archivo `.env` está excluido del control de versiones mediante `.gitignore`. Se incluye `.env.example` como referencia para configurar el proyecto.
+El archivo `.env` estï¿½ excluido del control de versiones mediante `.gitignore`. Se incluye `.env.example` como referencia para configurar el proyecto.
 
 ## Pruebas realizadas
 
-- Comprobación de configuración con `python manage.py check`.
-- Aplicación de migraciones.
-- Creación, edición y eliminación de publicaciones.
-- Visualización de publicaciones y sus imágenes.
-- Registro e inicio de sesión de usuarios.
-- Edición de perfiles y avatares.
-- Comprobación de accesos restringidos.
-- Pruebas de notificaciones y mensajería privada.
-- Acceso al panel de administración.
+- Comprobaciï¿½n de configuraciï¿½n con `python manage.py check`.
+- Aplicaciï¿½n de migraciones.
+- Creaciï¿½n, ediciï¿½n y eliminaciï¿½n de publicaciones.
+- Visualizaciï¿½n de publicaciones y sus imï¿½genes.
+- Registro e inicio de sesiï¿½n de usuarios.
+- Ediciï¿½n de perfiles y avatares.
+- Comprobaciï¿½n de accesos restringidos.
+- Pruebas de notificaciones y mensajerï¿½a privada.
+- Acceso al panel de administraciï¿½n.
 
 ## Autora
 
