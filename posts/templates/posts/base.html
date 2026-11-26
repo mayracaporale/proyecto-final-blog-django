@@ -1,4 +1,4 @@
-
+﻿
 
 {% load static %}
 <!DOCTYPE html>
@@ -6,7 +6,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block titulo %}Mi Blog{% endblock %}</title>
+    <title>{% block titulo %}Proyecto Final - Blog Web con Django{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'posts/css/estilos.css' %}">
 </head>
 <body>
@@ -29,11 +29,11 @@
             <form method="post" action="{% url 'logout' %}">
                 {% csrf_token %}
                 <button type="submit" class="boton-salir">
-                    Cerrar sesión
+                    Cerrar sesiÃ³n
                 </button>
             </form>
         {% else %}
-            <a href="{% url 'login' %}">Iniciar sesión</a>
+            <a href="{% url 'login' %}">Iniciar sesiÃ³n</a>
             <a href="{% url 'registro' %}" class="boton-registro">Registrarse</a>
         {% endif %}
     </nav>
@@ -50,3 +50,4 @@
 
 </body>
 </html>
+

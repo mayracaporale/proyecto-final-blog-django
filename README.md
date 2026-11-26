@@ -1,53 +1,53 @@
-# Blog Django
+﻿# Proyecto Final - Blog Web con Django
 
-Proyecto de blog desarrollado con Python y Django. Integra plantillas HTML, estilos CSS, publicaciones almacenadas en SQLite, gestión de imágenes, autenticación de usuarios y perfiles personalizados.
+Proyecto de blog desarrollado con Python y Django. Integra plantillas HTML, estilos CSS, publicaciones almacenadas en SQLite, gestiÃ³n de imÃ¡genes, autenticaciÃ³n de usuarios y perfiles personalizados.
 
-## Preentregas 8 y 9: Modelos y administración
+## Preentregas 8 y 9: Modelos y administraciÃ³n
 
 ### Funcionalidades
 
-- Página de inicio con publicaciones dinámicas.
-- Página Acerca de.
-- Navegación mediante URLs de Django.
+- PÃ¡gina de inicio con publicaciones dinÃ¡micas.
+- PÃ¡gina Acerca de.
+- NavegaciÃ³n mediante URLs de Django.
 - Plantilla base `base.html` reutilizada mediante herencia.
-- Estilos personalizados mediante archivos estáticos.
+- Estilos personalizados mediante archivos estÃ¡ticos.
 - Modelo `Post` para almacenar publicaciones.
-- Administración de publicaciones desde Django Admin.
-- Estados de publicación: Borrador, Publicado y Archivado.
-- Listado de publicaciones publicadas ordenadas desde la más reciente hasta la más antigua.
+- AdministraciÃ³n de publicaciones desde Django Admin.
+- Estados de publicaciÃ³n: Borrador, Publicado y Archivado.
+- Listado de publicaciones publicadas ordenadas desde la mÃ¡s reciente hasta la mÃ¡s antigua.
 
 ### Modelo Post
 
 El modelo `Post` incluye los siguientes campos:
 
-- `titulo`: título de la publicación.
-- `contenido`: contenido de la publicación.
-- `autor`: autor de la publicación.
-- `fecha_creacion`: fecha y hora de creación.
-- `estado`: estado de la publicación.
+- `titulo`: tÃ­tulo de la publicaciÃ³n.
+- `contenido`: contenido de la publicaciÃ³n.
+- `autor`: autor de la publicaciÃ³n.
+- `fecha_creacion`: fecha y hora de creaciÃ³n.
+- `estado`: estado de la publicaciÃ³n.
 
-El modelo implementa el método `__str__()` para mostrar el título.
+El modelo implementa el mÃ©todo `__str__()` para mostrar el tÃ­tulo.
 
-### Administración
+### AdministraciÃ³n
 
-Se configuraron columnas para visualizar título, autor, estado y fecha de creación, filtros por estado y fecha, y búsqueda por título, contenido y autor.
+Se configuraron columnas para visualizar tÃ­tulo, autor, estado y fecha de creaciÃ³n, filtros por estado y fecha, y bÃºsqueda por tÃ­tulo, contenido y autor.
 
-## Preentrega 10: CRUD de publicaciones con imágenes
+## Preentrega 10: CRUD de publicaciones con imÃ¡genes
 
-Se implementó un sistema CRUD para gestionar publicaciones desde la interfaz web.
+Se implementÃ³ un sistema CRUD para gestionar publicaciones desde la interfaz web.
 
 ### Funcionalidades
 
 - Listar publicaciones.
-- Ver el detalle de cada publicación.
+- Ver el detalle de cada publicaciÃ³n.
 - Crear publicaciones.
 - Editar publicaciones existentes.
-- Eliminar publicaciones con confirmación previa.
-- Subir y visualizar imágenes asociadas a cada publicación.
+- Eliminar publicaciones con confirmaciÃ³n previa.
+- Subir y visualizar imÃ¡genes asociadas a cada publicaciÃ³n.
 
-### Manejo de imágenes
+### Manejo de imÃ¡genes
 
-Se incorporó el campo `ImageField` al modelo `Post`, utilizando Pillow para procesar imágenes.
+Se incorporÃ³ el campo `ImageField` al modelo `Post`, utilizando Pillow para procesar imÃ¡genes.
 
 Se configuraron:
 
@@ -56,71 +56,71 @@ Se configuraron:
 
 Los formularios utilizan `enctype="multipart/form-data"` y las vistas procesan archivos mediante `request.FILES`.
 
-Las imágenes de publicaciones se almacenan en `media/posts/`.
+Las imÃ¡genes de publicaciones se almacenan en `media/posts/`.
 
-## Preentrega 11: Autenticación, usuarios y perfiles
+## Preentrega 11: AutenticaciÃ³n, usuarios y perfiles
 
-Se incorporó un sistema de autenticación y gestión de usuarios utilizando las herramientas de Django.
+Se incorporÃ³ un sistema de autenticaciÃ³n y gestiÃ³n de usuarios utilizando las herramientas de Django.
 
 ### Funcionalidades
 
 - Registro de nuevos usuarios.
-- Inicio de sesión (login).
-- Cierre de sesión (logout).
-- Visualización del perfil del usuario.
-- Edición de los datos del perfil.
-- Incorporación de biografía y enlace web.
-- Subida y visualización de avatar.
-- Navegación condicional según el estado de autenticación.
-### Búsqueda de publicaciones
+- Inicio de sesiÃ³n (login).
+- Cierre de sesiÃ³n (logout).
+- VisualizaciÃ³n del perfil del usuario.
+- EdiciÃ³n de los datos del perfil.
+- IncorporaciÃ³n de biografÃ­a y enlace web.
+- Subida y visualizaciÃ³n de avatar.
+- NavegaciÃ³n condicional segÃºn el estado de autenticaciÃ³n.
+### BÃºsqueda de publicaciones
 
-El blog cuenta con una función de búsqueda que permite encontrar publicaciones ingresando palabras clave. La búsqueda se realiza sobre el título y el contenido de las publicaciones.
+El blog cuenta con una funciÃ³n de bÃºsqueda que permite encontrar publicaciones ingresando palabras clave. La bÃºsqueda se realiza sobre el tÃ­tulo y el contenido de las publicaciones.
 
 ### Notificaciones
 
 El sistema incorpora notificaciones para informar al usuario sobre determinadas actividades realizadas en el blog.
 
-### Mensajería privada
+### MensajerÃ­a privada
 
 Los usuarios pueden enviar y recibir mensajes privados dentro de la plataforma, consultar su bandeja de entrada y revisar los mensajes enviados.
 ### Modelo Perfil
 
-Se creó el modelo `Perfil`, relacionado con el modelo `User` de Django mediante `OneToOneField`.
+Se creÃ³ el modelo `Perfil`, relacionado con el modelo `User` de Django mediante `OneToOneField`.
 
 Incluye los siguientes campos:
 
-- `user`: relación uno a uno con el usuario.
-- `biografia`: descripción personal.
+- `user`: relaciÃ³n uno a uno con el usuario.
+- `biografia`: descripciÃ³n personal.
 - `link_web`: enlace a un sitio web.
 - `avatar`: imagen de perfil.
 
-El perfil se crea desde la vista de registro mediante la creación explícita de una instancia asociada al usuario.
+El perfil se crea desde la vista de registro mediante la creaciÃ³n explÃ­cita de una instancia asociada al usuario.
 
 ### Formularios
 
 Se implementaron formularios utilizando:
 
 - `UserCreationForm` para el registro de usuarios.
-- `ModelForm` para la edición del perfil.
+- `ModelForm` para la ediciÃ³n del perfil.
 
-### Protección de vistas
+### ProtecciÃ³n de vistas
 
-Se utilizó el decorador `@login_required` para restringir el acceso a las siguientes funcionalidades:
+Se utilizÃ³ el decorador `@login_required` para restringir el acceso a las siguientes funcionalidades:
 
 - Crear publicaciones.
 - Editar publicaciones.
 - Eliminar publicaciones.
 
-Las páginas públicas del blog continúan disponibles para los visitantes.
+Las pÃ¡ginas pÃºblicas del blog continÃºan disponibles para los visitantes.
 
-### Administración de perfiles
+### AdministraciÃ³n de perfiles
 
-El modelo `Perfil` se registró en Django Admin para permitir visualizar y administrar los perfiles de los usuarios.
+El modelo `Perfil` se registrÃ³ en Django Admin para permitir visualizar y administrar los perfiles de los usuarios.
 
 ## Estructura del proyecto
 
 - `posts/models.py`: modelo de publicaciones.
-- `posts/admin.py`: configuración del administrador de publicaciones.
+- `posts/admin.py`: configuraciÃ³n del administrador de publicaciones.
 - `posts/views.py`: vistas y consultas mediante el ORM.
 - `posts/urls.py`: rutas de publicaciones.
 - `posts/forms.py`: formulario de publicaciones.
@@ -128,13 +128,13 @@ El modelo `Perfil` se registró en Django Admin para permitir visualizar y admin
 - `posts/static/posts/css/estilos.css`: estilos visuales.
 - `accounts/models.py`: modelo de perfil.
 - `accounts/forms.py`: formularios de registro y perfil.
-- `accounts/views.py`: vistas de registro y gestión de perfiles.
-- `accounts/urls.py`: rutas de autenticación y perfiles.
-- `accounts/admin.py`: configuración del administrador de perfiles.
-- `blog_project/settings.py`: configuración general del proyecto.
+- `accounts/views.py`: vistas de registro y gestiÃ³n de perfiles.
+- `accounts/urls.py`: rutas de autenticaciÃ³n y perfiles.
+- `accounts/admin.py`: configuraciÃ³n del administrador de perfiles.
+- `blog_project/settings.py`: configuraciÃ³n general del proyecto.
 - `blog_project/urls.py`: rutas principales del proyecto.
 
-## Instalación y ejecución
+## InstalaciÃ³n y ejecuciÃ³n
 
 ### Requisitos
 
@@ -195,7 +195,7 @@ python manage.py runserver
 
 http://127.0.0.1:8000/
 
-## Panel de administración
+## Panel de administraciÃ³n
 
 Para acceder al administrador de Django:
 
@@ -207,23 +207,23 @@ Desde el panel se pueden administrar publicaciones y perfiles de usuarios.
 
 ## Pruebas realizadas
 
-- Comprobación de la configuración mediante `python manage.py check`.
-- Generación y aplicación de migraciones.
-- Creación y administración de publicaciones.
-- Verificación de publicaciones con distintos estados.
-- Comprobación del listado y detalle de publicaciones.
-- Pruebas de creación, edición y eliminación de publicaciones.
-- Verificación de subida y visualización de imágenes.
+- ComprobaciÃ³n de la configuraciÃ³n mediante `python manage.py check`.
+- GeneraciÃ³n y aplicaciÃ³n de migraciones.
+- CreaciÃ³n y administraciÃ³n de publicaciones.
+- VerificaciÃ³n de publicaciones con distintos estados.
+- ComprobaciÃ³n del listado y detalle de publicaciones.
+- Pruebas de creaciÃ³n, ediciÃ³n y eliminaciÃ³n de publicaciones.
+- VerificaciÃ³n de subida y visualizaciÃ³n de imÃ¡genes.
 - Registro de nuevos usuarios.
-- Pruebas de inicio y cierre de sesión.
-- Visualización y edición del perfil.
-- Verificación de subida y visualización del avatar.
-- Comprobación de acceso restringido a las vistas de creación, edición y eliminación de publicaciones.
-- Verificación del acceso al panel de administración.
+- Pruebas de inicio y cierre de sesiÃ³n.
+- VisualizaciÃ³n y ediciÃ³n del perfil.
+- VerificaciÃ³n de subida y visualizaciÃ³n del avatar.
+- ComprobaciÃ³n de acceso restringido a las vistas de creaciÃ³n, ediciÃ³n y eliminaciÃ³n de publicaciones.
+- VerificaciÃ³n del acceso al panel de administraciÃ³n.
 
-## Tecnologías utilizadas
+## TecnologÃ­as utilizadas
 
-Python · Django · SQLite · HTML · CSS · Pillow · Git · GitHub
+Python Â· Django Â· SQLite Â· HTML Â· CSS Â· Pillow Â· Git Â· GitHub
 
 ## Repositorio
 
