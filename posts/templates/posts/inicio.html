@@ -1,20 +1,91 @@
 ﻿
 {% extends 'posts/base.html' %}
 
-{% block titulo %}Inicio | Mi blog{% endblock %}
+{% block titulo %}Inicio | Mi Blog{% endblock %}
 
 {% block content %}
-    <h2>Bienvenidos a mi blog</h2>
-    <p>Este es un espacio creado para aprender y practicar el desarrollo web con Python y Django.</p>
 
-    {% for post in posts %}
-        <article>
-            <h2>{{ post.titulo }}</h2>
-            <p>{{ post.contenido }}</p>
-            <p>Autor: {{ post.autor }}</p>
-            <p>Fecha: {{ post.fecha_creacion|date:"d/m/Y H:i" }}</p>
-        </article>
-    {% empty %}
-        <p>Todavía no hay publicaciones publicadas.</p>
-    {% endfor %}
+<section class="bienvenida">
+    <p class="etiqueta">BIENVENIDOS A MI ESPACIO</p>
+    <h1>Un lugar para compartir ideas y experiencias</h1>
+    <p>
+        Este es un espacio creado para aprender, compartir conocimientos
+        y seguir creciendo en el mundo del desarrollo web con Python y Django.
+    </p>
+
+    <div class="acciones-inicio">
+        <a href="{% url 'lista_posts' %}" class="boton-inicio">
+            Explorar publicaciones
+        </a>
+
+        {% if user.is_authenticated %}
+            <a href="{% url 'crear_post' %}" class="boton-secundario">
+                Crear publicación
+            </a>
+        {% endif %}
+    </div>
+</section>
+
+<section class="estadisticas">
+    <div class="tarjeta-estadistica">
+        <span class="icono-estadistica">✍️</span>
+        <h2>{{ total_publicaciones }}</h2>
+        <p>Publicaciones totales</p>
+    </div>
+
+    <div class="tarjeta-estadistica">
+        <span class="icono-estadistica">🌸</span>
+        <h2>{{ publicaciones_publicadas }}</h2>
+        <p>Publicaciones publicadas</p>
+    </div>
+
+    <div class="tarjeta-estadistica">
+        <span class="icono-estadistica">👩‍💻</span>
+        <h2>{{ total_autores }}</h2>
+        <p>Autores</p>
+    </div>
+</section>
+
+<section class="seccion-publicaciones">
+    <div class="encabezado-seccion">
+        <div>
+            <p class="etiqueta">DESCUBRÍ</p>
+            <h2>Publicaciones recientes</h2>
+        </div>
+        <a href="{% url 'lista_posts' %}">Ver todas →</a>
+    </div>
+
+    <div class="lista-publicaciones">
+        {% for post in posts %}
+            <article class="tarjeta-post">
+
+                {% if post.imagen %}
+                    <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}">
+                {% endif %}
+
+                <div class="contenido-post">
+                    <h3>{{ post.titulo }}</h3>
+
+                    <p>{{ post.contenido|truncatewords:25 }}</p>
+
+                    <div class="datos-post">
+                        <span>Por {{ post.autor }}</span>
+                        <span>{{ post.fecha_creacion|date:"d/m/Y" }}</span>
+                    </div>
+
+                    <a href="{% url 'detalle_post' post.pk %}">
+                        Leer publicación →
+                    </a>
+                </div>
+
+            </article>
+        {% empty %}
+            <div class="sin-publicaciones">
+                <h3>¡Pronto habrá novedades!</h3>
+                <p>Todavía no hay publicaciones publicadas.</p>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
 {% endblock %}

@@ -1,44 +1,52 @@
 
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block titulo %}Mi blog{% endblock %}</title>
+    <title>{% block titulo %}Mi Blog{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'posts/css/estilos.css' %}">
 </head>
 <body>
-    <header>
-        <h1>Mi blog</h1>
 
-        <nav>
-            <a href="{% url 'inicio' %}">Inicio</a>
-            <a href="{% url 'acerca' %}">Acerca de</a>
+<header class="barra-superior">
+    <div class="logo">
+        <a href="{% url 'inicio' %}">Mi Blog</a>
+    </div>
 
-            {% if user.is_authenticated %}
-                <span>Hola, {{ user.username }}</span>
-                <a href="{% url 'mi_perfil' %}">Mi perfil</a>
-                <a href="{% url 'crear_post' %}">Crear post</a>
+    <nav class="menu-principal">
+        <a href="{% url 'inicio' %}">Inicio</a>
+        <a href="{% url 'lista_posts' %}">Publicaciones</a>
+        <a href="{% url 'acerca' %}">Acerca de</a>
 
-                <form method="post" action="{% url 'logout' %}" style="display:inline;">
-                    {% csrf_token %}
-                    <button type="submit">Cerrar sesión</button>
-                </form>
-            {% else %}
-                <a href="{% url 'login' %}">Iniciar sesión</a>
-                <a href="{% url 'registro' %}">Registrarse</a>
-            {% endif %}
-        </nav>
-    </header>
+        {% if user.is_authenticated %}
+            <span class="saludo">Hola, {{ user.username }}</span>
+            <a href="{% url 'mi_perfil' %}">Mi perfil</a>
+            <a href="{% url 'crear_post' %}">Crear post</a>
 
-    <main>
-        {% block content %}
-        {% endblock %}
-    </main>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="boton-salir">
+                    Cerrar sesión
+                </button>
+            </form>
+        {% else %}
+            <a href="{% url 'login' %}">Iniciar sesión</a>
+            <a href="{% url 'registro' %}" class="boton-registro">Registrarse</a>
+        {% endif %}
+    </nav>
+</header>
 
-    <footer>
-        <p>Mi blog - Proyecto Django</p>
-    </footer>
+<main>
+    {% block content %}
+    {% endblock %}
+</main>
+
+<footer>
+    <p>Mi Blog | Un espacio para compartir ideas y experiencias</p>
+</footer>
+
 </body>
 </html>

@@ -72,7 +72,17 @@ Se incorporó un sistema de autenticación y gestión de usuarios utilizando las
 - Incorporación de biografía y enlace web.
 - Subida y visualización de avatar.
 - Navegación condicional según el estado de autenticación.
+### Búsqueda de publicaciones
 
+El blog cuenta con una función de búsqueda que permite encontrar publicaciones ingresando palabras clave. La búsqueda se realiza sobre el título y el contenido de las publicaciones.
+
+### Notificaciones
+
+El sistema incorpora notificaciones para informar al usuario sobre determinadas actividades realizadas en el blog.
+
+### Mensajería privada
+
+Los usuarios pueden enviar y recibir mensajes privados dentro de la plataforma, consultar su bandeja de entrada y revisar los mensajes enviados.
 ### Modelo Perfil
 
 Se creó el modelo `Perfil`, relacionado con el modelo `User` de Django mediante `OneToOneField`.
